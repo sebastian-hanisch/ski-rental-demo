@@ -73,7 +73,7 @@ with st.container(key="kopf"):
 st.markdown(
     """
 **Erstes Stück der Reihe „Online-Algorithmen“** (Entscheiden ohne Kenntnis der Zukunft). Ein Stapler kostet **1 je Tag Miete** oder **B einmalig** beim Kauf; wie lange der Auftrag dauert, weiß vorab niemand.
-Gemessen wird jede Regel am **Optimum mit Vorwissen**: Das **Wettbewerbsverhältnis** ist der schlechteste Quotient aus gezahlten Kosten und Optimum über alle Dauern.
+Gemessen wird jede Regel am **Offline-Optimum** (Optimum mit Vorwissen): Das **Wettbewerbsverhältnis** (englisch Competitive Ratio) ist der schlechteste Quotient aus gezahlten Kosten und Optimum über alle Dauern.
 
 Weiter unten: die **Kernfrage** (was kostet die Regel im schlimmsten Fall), vier Experimente (**Zufall**, **typische Aufträge**, **falsch geschätzte Dauer**, **mehrere Stufen**), **🚧 Wo die Annahmen enden**, **⚠️ Annahmen, Grenzen und bekannte Probleme** und **📐 Mathematische Formulierung**.
 """
@@ -96,7 +96,7 @@ with st.expander("So funktioniert Ski-Rental", expanded=True):
     st.markdown(
         """
 1. **Die Regel „kaufe am Tag t“:** bis Tag t − 1 wird gemietet, am Tag t gekauft. Endet der Auftrag früher, wurde nie gekauft und nur Miete gezahlt.
-2. **Das Optimum mit Vorwissen** kennt die Dauer n und zahlt min(n, B): mieten, wenn der Auftrag kurz ist, sonst sofort kaufen.
+2. **Das Offline-Optimum** (Optimum mit Vorwissen) kennt die Dauer n und zahlt min(n, B): mieten, wenn der Auftrag kurz ist, sonst sofort kaufen.
 3. **Break-even (t = B):** wer früher kauft, zahlt bei kurzen Aufträgen zu viel; wer später kauft, bei langen. Genau am Tag B ist der **schlechteste Quotient** am kleinsten: 2 − 1/B, also fast das Doppelte des Optimums, aber nie mehr.
 4. **Zufall hilft:** wer den Kauftag zufällig nach einer festen Verteilung zieht, drückt den schlechtesten erwarteten Quotienten auf 1/(1 − (1 − 1/B)^B), für große B etwa 1,58.
 5. **Garantie ist nicht Erwartung:** wie sich die Regeln bei *typischen* Dauern schlagen und was eine falsch geschätzte Dauer kostet, zeigen die Experimente.
@@ -250,7 +250,7 @@ st.markdown(
 | **Die Dauer ist vorab ganz unbekannt** | Mit einer Vorhersage über die Dauer lässt sich mehr herausholen, sie darf aber nicht blind gelten; Experiment 3 zeigt, was ein blindes Vertrauen auf eine Schätzung kostet. | Vorhersagen |
 | **Eine einzelne Anschaffung** | Wer mehrere Dinge zugleich vorhalten muss (Seiten im Zwischenspeicher, Fahrzeuge im Netz), braucht ein anderes Maß: aus der Kaufentscheidung wird eine Auswahl. | Paging |
 | **Die Entscheidung ist endgültig, der Kauf wird nicht verkauft** | Mit Wiederverkauf ändert sich das Optimum und damit die Garantie; nicht modelliert. | – |
-| **Der Gegner wählt die Dauer, kennt aber nicht die Ziehung** | Ein Gegner, der die Ziehung kennt, macht die Zufallsregel wirkungslos; nicht modelliert. | – |
+| **Der Gegner (englisch Adversary) wählt die Dauer, kennt aber nicht die Ziehung** | Ein Gegner, der die Ziehung kennt, macht die Zufallsregel wirkungslos; nicht modelliert. | – |
 | **Kosten sind Tage Miete** | Zinsen, Abschreibung, Restwert und echte Preise fehlen; die App rechnet in Tagesmieten. | – |
 """
 )

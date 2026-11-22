@@ -4,7 +4,7 @@
 
 Erstes Stück der Reihe **Online-Algorithmen** („Entscheiden ohne Kenntnis der Zukunft“) in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“.
 Anders als die Fall-Demos (ein Anwendungsfall, mehrere Verfahren im Vergleich) zeigt diese Demo **ein** Konzept, die **Wettbewerbsanalyse**, an einem wachsenden Beispiel: von einer Instanz zum Nachrechnen (Kaufpreis 4) über einen Stapler mit Kaufpreis 20 bis zu mehreren Stufen (Miete, Leasing, Kauf).
-Wurzel der Reihe: ohne sie fehlt den Folgestücken (Paging, Online-Packen, Sekretärproblem, k-Server, Vorhersagen, Online-Allokation) die Sprache aus Wettbewerbsverhältnis, Gegner und Randomisierung.
+Wurzel der Reihe: ohne sie fehlt den Folgestücken (Paging, Online-Packen, Sekretärproblem, k-Server, Vorhersagen, Online-Allokation) die Sprache aus Wettbewerbsverhältnis, Gegner (Adversary) und Randomisierung.
 
 **Verwandte bestehende Demos:** `online-matching-demo` (Zuordnen ohne Zukunft, das Wettbewerbsverhältnis für Zuordnungen), `noregret-demo` (Lernen aus Erfahrung, Maß ist der Regret), `rolling-horizon-demo` (Neuplanung mit Prognose, ohne Gegner), `uld-buchungsannahme-demo` (Annahme mit bekannter Nachfrageverteilung). Keine davon enthält die Kaufentscheidung mit unbekannter Dauer.
 
@@ -14,7 +14,7 @@ Ein Stapler kostet **1 je Tag** Miete oder **B** einmalig beim Kauf. Wie lange d
 
 ## Modell
 
-Miete 1 je Tag, Kaufpreis B (in Tagesmieten), Nutzungsdauer n ≥ 1 Tage. Das Optimum mit Vorwissen kostet OPT(n) = min(n, B). Die Regel „kaufe am Tag t“ zahlt n, wenn der Auftrag vor Tag t endet, sonst (t − 1) + B. Das **Wettbewerbsverhältnis** der Regel ist der größte Quotient aus Kosten und Optimum über alle Dauern.
+Miete 1 je Tag, Kaufpreis B (in Tagesmieten), Nutzungsdauer n ≥ 1 Tage. Das Offline-Optimum (Optimum mit Vorwissen) kostet OPT(n) = min(n, B). Die Regel „kaufe am Tag t“ zahlt n, wenn der Auftrag vor Tag t endet, sonst (t − 1) + B. Das **Wettbewerbsverhältnis** (englisch Competitive Ratio) der Regel ist der größte Quotient aus Kosten und Optimum über alle Dauern.
 **Zufallsregel:** Kauftag t mit der Wahrscheinlichkeit p_t ∝ (1 − 1/B)^(B−t), t = 1 … B; sie zahlt bei **jeder** Dauer im Mittel das 1/(1 − (1 − 1/B)^B)-Fache des Optimums (ein „Gleichmacher“). Alle Erwartungen sind **exakt** über die Verteilung gerechnet (keine Stichprobe); die Beispielläufe sind Ziehungen mit festem Seed. Formeln im 📐-Expander der App.
 
 Vier Verteilungen der Dauer mit gleichem Mittel m (ganzzahlig): **fest** (genau m Tage), **gleichverteilt** (1 bis 2m − 1), **geometrisch** (ohne Gedächtnis), **Ausreißer** (90 % mit kurzer, 10 % mit sehr langer Dauer, je geometrisch, Mittel genau m; Parameter in `ski_constants.py`).

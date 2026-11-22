@@ -22,7 +22,7 @@ def build_costs(c: dict, t: int, b: int):
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=c["n"], y=c["rent"], mode="lines", name="Immer mieten", line=dict(color=C.COLOR_RENT, width=2, dash="dot"),
                              hovertemplate="n = %{x}: %{y}<extra>Immer mieten</extra>"))
-    fig.add_trace(go.Scatter(x=c["n"], y=c["opt"], mode="lines", name="Optimum mit Vorwissen", line=dict(color=C.COLOR_OPT, width=3),
+    fig.add_trace(go.Scatter(x=c["n"], y=c["opt"], mode="lines", name="Offline-Optimum", line=dict(color=C.COLOR_OPT, width=3),
                              hovertemplate="n = %{x}: %{y}<extra>Optimum</extra>"))
     if t != b:
         fig.add_trace(go.Scatter(x=c["n"], y=c["break_even"], mode="lines", name=f"Break-even (Tag {b})", line=dict(color=C.COLOR_BREAK, width=2, dash="dash"),
