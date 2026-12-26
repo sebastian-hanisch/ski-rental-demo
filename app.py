@@ -290,17 +290,6 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
-**Lesehilfe.** Gegeben sind der Kaufpreis $B$ und eine Regel; die Dauer $n$ ist vorab unbekannt. Gesucht ist, was die Regel im schlechtesten Fall und im Erwartungswert kostet.
-
-| Symbol | Bedeutung |
-|---|---|
-| $B$ | Kaufpreis in Tagesmieten (Miete: 1 je Tag) |
-| $n$ | Dauer der Nutzung in Tagen, $n \ge 1$ |
-| $t$ | Kauftag der Regel: bis Tag $t-1$ mieten, am Tag $t$ kaufen |
-| $\mathrm{OPT}(n)$ | Kosten mit Vorwissen über $n$ |
-| $\mathrm{ALG}_t(n)$ | Kosten der Regel „kaufe am Tag $t$“ |
-| $p_t$ | Wahrscheinlichkeit, am Tag $t$ zu kaufen (Zufallsregel) |
-
 **Kosten.** $\mathrm{OPT}(n) = \min(n, B)$. $\mathrm{ALG}_t(n) = n$ für $n < t$, sonst $(t-1) + B$.
 
 **Wettbewerbsverhältnis (deterministisch).** $\max_n \mathrm{ALG}_t(n)/\mathrm{OPT}(n)$. Der Höchstwert liegt bei $n = t$: für $t \le B$ gleich $(t-1+B)/t$, für $t > B$ gleich $(t-1+B)/B$. Das Minimum über $t$ liegt bei $t = B$ mit $2 - 1/B$.
