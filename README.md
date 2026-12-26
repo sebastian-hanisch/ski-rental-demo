@@ -65,11 +65,11 @@ Alle Zahlen in `tests/test_claims.py` nachgerechnet; Kaufpreis B = 20 und die Pr
 
 ## Verifikation
 
-- **Umfang:** 122 Tests, rund 80 Sekunden lokal.
+- **Umfang:** 123 Tests (`pytest --collect-only -q tests`).
 - **Kern:** Kosten gegen Handrechnung (Mini-Instanz), gegen eine tagweise Zählung und gegen Brute-Force-Aufzählungen; Erwartungen gegen eine Schleife über die Verteilung.
 - **Orakel** (`tests/test_oracle_ski_rental.py`): das Spiel „Regel gegen Gegner“ als lineares Programm (`scipy.linprog`) liefert denselben Wert wie die Formel und die Karlin-Verteilung als optimale Strategie; exakte Brüche (`fractions`); Wechselregel gegen eine rekursive Fassung.
 - **Eigenschaften** (`tests/test_eigenschaften_ski_rental.py`): Quotienten ≥ 1; erwarteter Quotient höchstens so groß wie der schlechteste der Regel; die Zufallsregel hat bei **jeder** Verteilung denselben Quotienten; Skalierung der Preise; gleicher Seed, gleiche Ziehung.
-- **Literatur** (`tests/test_literatur_ski_rental.py`): e/(e − 1) und die veröffentlichte Näherung der Kaufwahrscheinlichkeiten für große B. **Offen:** die Primärquelle (Karlin, Manasse, McGeoch, Owicki, Algorithmica 1994) wurde nicht im Volltext eingesehen; die Werte stammen aus Suchauszügen und Vorlesungsnotizen.
+- **Literatur** (`tests/test_literatur_ski_rental.py`): e/(e − 1) und die Kaufdichte e^(t/B) / ((e − 1) B) für große B nach A. R. Karlin, M. S. Manasse, L. A. McGeoch, S. Owicki, *Competitive randomized algorithms for non-uniform problems*, SODA 1990, 301–309 (Theorem 7, Spin-Block in stetiger Zeit); 2 − 1/B für feste Regeln nach den Übungsnotizen MIT 6.046 (2006). Die Verteilung der Demo für ganze Tage steht bei R. Kumar, M. Purohit, Z. Svitkina, *Improving online algorithms via ML predictions*, arXiv 2407.17712 (Algorithmus 3 mit λ = 1), der Beweis der Schranke 1/(1 − (1 − 1/B)^B) bei S. Singla, Georgia Tech, Vorlesung 8 (2022, Theorem 4).
 - **Verdikte** (`tests/test_verdicts.py`): jede Zahl und jede Verzweigung der Texte an gesetzten Werten. **Claims** (`tests/test_claims.py`): jede Zahl dieser README.
 - **Presets, Layout, Oberfläche:** vollständig, Werte in den Reglergrenzen; Schnellstart oben in der Seitenleiste, aktives Preset hervorgehoben, jede Regleränderung hebt die Markierung auf; AppTest-Rauchtest (jeder Button, jeder Regler an beiden Grenzen); Footer; Laufzeit-Importe.
 - **Browser:** im Desktop-Browser durchgeklickt (alle fünf Presets, Seitenleiste, Expander, Heatmap). Nicht mit echtem Touch-Gerät getestet. Die Konsole meldet gelegentlich `<text> attribute y: Expected length, "-Infinity"`: ein bekanntes, zeitabhängiges Verhalten von Plotly, kein Fehler in dieser Demo.

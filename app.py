@@ -300,7 +300,7 @@ with st.expander("📐 Mathematische Formulierung"):
 
 **Stufen.** Optionen $(c_i, r_i)$ mit Anschaffung $c_i$ und Tageskosten $r_i$; $\mathrm{OPT}(n) = \min_i (c_i + r_i n)$. Die Wechselregel steigt auf Stufe $i+1$, sobald die bisherigen Kosten $c_{i+1}$ erreichen, und zahlt dann $c_{i+1}$ zusätzlich.
 
-**Literatur (nicht nachgebaut, Volltext nicht eingesehen).** A. R. Karlin, M. S. Manasse, L. A. McGeoch, S. Owicki: *Competitive randomized algorithms for non-uniform problems*, Algorithmica 11 (1994) 542–571 (Konferenzfassung SODA 1990): Faktor $e/(e-1)$ für die Zufallsregel und dass kein Zufallsverfahren besser ist. Der Faktor 2 für feste Regeln wird hier durch vollständiges Durchrechnen aller Dauern belegt.
+**Literatur.** A. R. Karlin, M. S. Manasse, L. A. McGeoch, S. Owicki: *Competitive randomized algorithms for non-uniform problems*, SODA 1990, 301–309: für verwandte Miet-oder-Kauf-Probleme (Snoopy Caching, Spin-Block) Zufallsverfahren, deren Faktor gegen $e/(e-1)$ geht und von keinem Verfahren unterboten wird, wenn der Gegner die Ziehung nicht kennt. Die Verteilung der Kauftage dieser Demo steht so bei R. Kumar, M. Purohit, Z. Svitkina: *Improving online algorithms via ML predictions*, arXiv 2407.17712 (Algorithmus 3 mit $\lambda = 1$). Dass bei ganzen Tagen kein Zufallsverfahren unter $1/(1-(1-1/B)^B)$ kommt, beweist S. Singla, Vorlesung 8 „Hardness: Yao's Minimax Lemma“ (Georgia Tech 2022, Theorem 4). Den Faktor $2 - 1/B$ für feste Regeln leiten die Übungsnotizen MIT 6.046 (2006) her; hier wird er zusätzlich durch Durchrechnen aller Dauern geprüft.
         """
     )
 
